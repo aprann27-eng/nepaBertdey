@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffcf4">
+  <meta name="description" content="Halaman kecil untuk merayakan ulang tahun teman.">
+  <title>Selamat Ulang Tahun — perayaan kecil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #28334c;
+      --muted: #78849b;
+      --accent: #f3c75b;
+      --accent-deep: #d3a534;
+      --blue: #9bd5e6;
+      --blue-deep: #63b2cf;
+      --blue-soft: #e4f5fb;
+      --cream: #fffcf4;
+      --white: #fff;
+      --line: rgba(57, 78, 111, .1);
+      --shadow: 0 24px 70px rgba(100, 120, 157, .13);
+      --serif: "DM Sans", "Segoe UI", sans-serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #78839a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--accent-deep);
+    }
+
+    .serif {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -.045em;
+    }
+
+    .section-heading {
+      max-width: 640px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      margin: 15px 0 14px;
+      font: 500 clamp(38px, 5vw, 58px)/1.08 var(--serif);
+      letter-spacing: -.045em;
+    }
+
+    .section-heading h2 span {
+      color: #79b9d7;
+      font-style: italic;
+    }
+
+    .section-heading p {
+      max-width: 440px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .nav {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(57, 78, 111, .08);
+      background: rgba(255, 252, 244, .94);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 33px;
+      height: 33px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 5px 18px #dce5ef66;
+      color: #e98cb4;
+      font-size: 17px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #66738d;
+      font-size: 12px;
+    }
+
+    .nav-links a {
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-deep);
+    }
+
+    .nav-cta {
+      padding: 11px 17px;
+      border: 1px solid #e8dce4;
+      border-radius: 99px;
+      background: #ffffff9c;
+    }
+
+    .music-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 6px 6px;
+      border: 1px solid rgba(57, 78, 111, .12);
+      border-radius: 99px;
+      background: #ffffffd9;
+      box-shadow: 0 5px 18px rgba(100, 120, 157, .08);
+    }
+
+    .music-toggle {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #f8e6ee;
+      color: #a65376;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.06);
+      background: #f4d5e2;
+    }
+
+    .music-step {
+      display: grid;
+      width: 26px;
+      height: 30px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #75819a;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+
+    .music-step:hover {
+      background: #f1f5f8;
+      color: #a65376;
+    }
+
+    .music-track {
+      display: grid;
+      min-width: 116px;
+      max-width: 150px;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .music-track-index {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .music-track-title {
+      overflow: hidden;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .music-player button:focus-visible {
+      outline: 2px solid #d783a5;
+      outline-offset: 2px;
+    }
+
+    .music-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 690px;
+      align-items: center;
+      overflow: hidden;
+      padding: 120px 0 92px;
+      background:
+        radial-gradient(ellipse at 82% 43%, #dff3fa 0, #eaf7fa 24%, transparent 52%),
+        radial-gradient(ellipse at 11% 6%, #ffe5ef 0, #fff4f8 32%, transparent 58%),
+        #fffaf7;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -180px;
+      width: 70vw;
+      height: 300px;
+      border-radius: 50%;
+      background: #f5e4ef70;
+      filter: blur(1px);
+      transform: rotate(-6deg);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-copy {
+      padding: 20px 0 34px;
+    }
+
+    .hero-copy .eyebrow {
+      color: #a17691;
+    }
+
+    .hero h1 {
+      max-width: 590px;
+      margin: 23px 0 20px;
+      font: 500 clamp(53px, 7vw, 82px)/.99 var(--serif);
+      letter-spacing: -.06em;
+    }
+
+    .hero h1 em {
+      color: #df8fb3;
+      font-weight: 500;
+    }
+
+    .hero-copy>p {
+      max-width: 410px;
+      margin: 0;
+      color: #748097;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 21px;
+      margin-top: 31px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 21px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      box-shadow: 0 9px 22px #28334c26;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 25px #28334c33;
+    }
+
+    .button.pink {
+      background: #e992b8;
+      box-shadow: 0 9px 22px #e992b83d;
+    }
+
+    .button.pink:hover {
+      background: #df7fa9;
+    }
+
+    .text-link {
+      color: #77839b;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .text-link span {
+      margin-left: 6px;
+      color: #e38caf;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 50px;
+      color: #9aa3b3;
+      font-size: 11px;
+    }
+
+    .note-dots {
+      display: flex;
+    }
+
+    .note-dots i {
+      width: 7px;
+      height: 7px;
+      margin-right: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .note-dots i:nth-child(2) {
+      background: var(--blue);
+    }
+
+    .note-dots i:nth-child(3) {
+      background: #d7c6ea;
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 440px;
+      place-items: center;
+      border: 1px solid #fff;
+      border-radius: 48% 48% 42% 42%;
+      background: linear-gradient(145deg, #f8dce9 0%, #f9eaf0 40%, #dff2f7 100%);
+      box-shadow: 0 25px 65px #91b9ca27, inset 0 0 0 12px #ffffff57;
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #fff9;
+    }
+
+    .hero-art::before {
+      width: 90px;
+      height: 90px;
+      top: 46px;
+      right: 43px;
+    }
+
+    .hero-art::after {
+      width: 12px;
+      height: 12px;
+      left: 67px;
+      top: 96px;
+      box-shadow: 42px 44px 0 #ffffffaa, 202px -28px 0 #ffffffaa, 272px 113px 0 #ffffffaa;
+    }
+
+    .hero-cat {
+      position: relative;
+      z-index: 1;
+      width: min(78%, 370px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 20px 18px #7f9db533);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(1deg);
+      }
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border: 1px solid #fff;
+      border-radius: 16px;
+      background: #ffffffed;
+      color: #63718a;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px #6f91a01c;
+    }
+
+    .floating-tag b {
+      color: #e18caf;
+      font-size: 15px;
+    }
+
+    .tag-one {
+      top: 70px;
+      left: -28px;
+      transform: rotate(-5deg);
+    }
+
+    .tag-two {
+      right: -24px;
+      bottom: 76px;
+      transform: rotate(4deg);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 23px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #96a0b0;
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+
+    .scroll-cue::before {
+      content: "";
+      height: 27px;
+      width: 1px;
+      background: #e6a5bf;
+    }
+
+    .garden {
+      padding: 108px 0 115px;
+      background: #fff;
+    }
+
+    .garden .section-heading {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .garden .eyebrow {
+      justify-content: center;
+    }
+
+    .garden .section-heading p {
+      margin-inline: auto;
+    }
+
+    .garden .section-heading h2 span {
+      color: #e795b8;
+    }
+
+    .garden-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid #e4edf0;
+      border-radius: 30px;
+      background: linear-gradient(160deg, #eaf7fb 0%, #eef9fa 50%, #f9eef5 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .garden-board::before {
+      content: "";
+      position: absolute;
+      right: -9%;
+      bottom: -39%;
+      width: 74%;
+      height: 74%;
+      border-radius: 50%;
+      background: #c6e8df;
+      opacity: .73;
+    }
+
+    .garden-board::after {
+      content: "";
+      position: absolute;
+      left: -12%;
+      bottom: -50%;
+      width: 72%;
+      height: 75%;
+      border-radius: 50%;
+      background: #d8f0e9;
+      opacity: .8;
+    }
+
+    .garden-copy {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      padding: 45px 0 45px 54px;
+    }
+
+    .garden-copy .eyebrow {
+      color: #8095a2;
+    }
+
+    .garden-copy h3 {
+      margin: 14px 0 9px;
+      font: 500 31px/1.15 var(--serif);
+      letter-spacing: -.04em;
+    }
+
+    .garden-copy p {
+      max-width: 300px;
+      margin: 0;
+      color: #77889a;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .cat-name {
+      display: flex;
+      gap: 8px;
+      max-width: 316px;
+      margin-top: 22px;
+    }
+
+    .cat-name input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px 14px;
+      outline: 0;
+      border: 1px solid #dfe8eb;
+      border-radius: 11px;
+      background: #ffffffc9;
+      color: var(--ink);
+      font-size: 11px;
+    }
+
+    .cat-name input:focus {
+      border-color: #df9cba;
+      box-shadow: 0 0 0 3px #f7dce8;
+    }
+
+    .cat-name button {
+      width: 43px;
+      border: 0;
+      border-radius: 11px;
+      background: #e89abb;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .garden-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .garden-actions button {
+      padding: 10px 13px;
+      border: 1px solid #dce8e9;
+      border-radius: 10px;
+      background: #ffffffb8;
+      color: #607387;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .garden-actions button:hover {
+      border-color: #e7a4be;
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .garden-actions button span {
+      margin-right: 4px;
+    }
+
+    .food-count {
+      margin-top: 13px !important;
+      color: #93a0aa !important;
+      font-size: 10px !important;
+    }
+
+    .wish-panel {
+      max-width: 316px;
+      margin-top: 14px;
+    }
+
+    .wish-panel[hidden],
+    .wish-result[hidden],
+    .birthday-cake[hidden] {
+      display: none;
+    }
+
+    .wish-panel p {
+      margin-bottom: 9px;
+    }
+
+    .wish-form {
+      margin-top: 0;
+    }
+
+    .wish-form button {
+      width: auto;
+      flex-shrink: 0;
+      padding-inline: 13px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .wish-result {
+      max-width: 316px;
+      margin-top: 10px !important;
+      color: #607387 !important;
+      font-size: 11px !important;
+    }
+
+    .garden-scene {
+      position: relative;
+      z-index: 1;
+      min-height: 360px;
+    }
+
+    .feeding-treat {
+      position: absolute;
+      z-index: 4;
+      top: 60%;
+      left: 67%;
+      font-size: 25px;
+      pointer-events: none;
+      animation: feed-treat .95s ease-in forwards;
+    }
+
+    @keyframes feed-treat {
+      0% {
+        opacity: 0;
+        transform: translate(10px, 5px) scale(.65) rotate(15deg);
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      72% {
+        opacity: 1;
+        transform: translate(-45px, 8px) scale(.9);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-48px, 8px) scale(.2);
+      }
+    }
+
+    .garden-cat.eating {
+      animation: cat-eat .95s ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    @keyframes cat-eat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      30%,
+      65% {
+        transform: translateY(-4px) rotate(2deg);
+      }
+
+      48%,
+      82% {
+        transform: translateY(2px) rotate(-2deg);
+      }
+    }
+
+    .birthday-cake {
+      position: absolute;
+      z-index: 4;
+      bottom: 39px;
+      left: 50%;
+      width: 94px;
+      height: 66px;
+      transform: translateX(-50%);
+      animation: cake-appear .35s ease-out both;
+      pointer-events: none;
+    }
+
+    @keyframes cake-appear {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    .cake-plate {
+      position: absolute;
+      bottom: 3px;
+      left: 1px;
+      width: 92px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 0 #d9e8e5;
+    }
+
+    .cake-body {
+      position: absolute;
+      bottom: 9px;
+      left: 10px;
+      width: 74px;
+      height: 34px;
+      border-radius: 7px 7px 10px 10px;
+      background: linear-gradient(90deg, #e99b68, #f3bb7a);
+      box-shadow: inset 0 -7px #d77f59;
+    }
+
+    .cake-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      border-radius: 7px 7px 45% 45%;
+      background: #fff2d6;
+    }
+
+    .cake-candle {
+      position: absolute;
+      z-index: 1;
+      top: 8px;
+      left: 50%;
+      width: 7px;
+      height: 20px;
+      border-radius: 3px 3px 1px 1px;
+      background: repeating-linear-gradient(135deg, #fff 0 4px, #78bfd4 4px 7px);
+      transform: translateX(-50%);
+    }
+
+    .cake-flame {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 10px;
+      height: 13px;
+      border-radius: 50% 50% 50% 0;
+      background: linear-gradient(145deg, #ffe47a, #f18e45);
+      transform: translateX(-50%) rotate(-45deg);
+      transform-origin: 50% 75%;
+      animation: candle-flicker .55s ease-in-out infinite alternate;
+      transition: opacity .2s, transform .2s;
+    }
+
+    @keyframes candle-flicker {
+      to {
+        transform: translateX(-50%) rotate(-38deg) scale(.85);
+      }
+    }
+
+    .birthday-cake.blown .cake-flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(.2);
+      animation: none;
+    }
+
+    .cake-smoke {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      color: #9da9ad;
+      font-size: 17px;
+      opacity: 0;
+      transform: translate(-50%, 5px);
+    }
+
+    .birthday-cake.blown .cake-smoke {
+      animation: smoke-rise 1s ease-out both;
+    }
+
+    @keyframes smoke-rise {
+      20% {
+        opacity: .8;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -13px);
+      }
+    }
+
+    .blow-puff {
+      position: absolute;
+      z-index: 5;
+      top: 55%;
+      left: 50%;
+      font-size: 22px;
+      pointer-events: none;
+      animation: blow-puff .75s ease-out forwards;
+    }
+
+    @keyframes blow-puff {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(.5);
+      }
+
+      25% {
+        opacity: .9;
+      }
+
+      to {
+        opacity: 0;
+        transform: translate(-50%, 40px) scale(1.1);
+      }
+    }
+
+    .garden-cat.blowing {
+      animation: cat-blow .75s ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    @keyframes cat-blow {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      35% {
+        transform: translate(-3px, -2px) rotate(-2deg);
+      }
+
+      70% {
+        transform: translate(3px, 0) rotate(2deg);
+      }
+    }
+
+    .garden-sun {
+      position: absolute;
+      top: 43px;
+      right: 80px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #fff1c8;
+      box-shadow: 0 0 0 12px #fff4d255;
+    }
+
+    .garden-cloud {
+      position: absolute;
+      top: 91px;
+      left: 27px;
+      color: #fff;
+      font-size: 43px;
+      opacity: .75;
+    }
+
+    .garden-hill {
+      position: absolute;
+      right: -15px;
+      bottom: -2px;
+      left: -15px;
+      height: 121px;
+      border-radius: 50% 50% 0 0;
+      background: #b7dfd2;
+    }
+
+    .garden-cat-wrap {
+      position: absolute;
+      z-index: 2;
+      bottom: 66px;
+      left: 50%;
+      width: 205px;
+      transform: translateX(-50%);
+    }
+
+    .garden-cat {
+      display: block;
+      width: 100%;
+      filter: drop-shadow(0 9px 7px #73968733);
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    .garden-cat:hover {
+      transform: translateY(-4px) rotate(-2deg);
+    }
+
+    .garden-name {
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      padding: 7px 13px;
+      border: 1px solid white;
+      border-radius: 99px;
+      background: #ffffffd9;
+      color: #748094;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 1;
+      bottom: 40px;
+      font-size: 22px;
+    }
+
+    .flower-a {
+      left: 14%;
+    }
+
+    .flower-b {
+      right: 15%;
+      bottom: 53px;
+      font-size: 18px;
+    }
+
+    .flower-c {
+      right: 6%;
+      bottom: 28px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      padding: 12px 17px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-section {
+      padding: 112px 0;
+      background: #fbf7f5;
+    }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center;
+      gap: 11%;
+    }
+
+    .letter-intro h2 {
+      margin: 15px 0 14px;
+      font: 500 clamp(39px, 5vw, 57px)/1.08 var(--serif);
+      letter-spacing: -.045em;
+    }
+
+    .letter-intro h2 span {
+      color: #de92b4;
+      font-style: italic;
+    }
+
+    .letter-intro p {
+      max-width: 300px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .letter-card {
+      position: relative;
+      padding: 47px 52px 42px;
+      border: 1px solid #f1e7e6;
+      border-radius: 4px 26px 26px 26px;
+      background: #fff;
+      box-shadow: 0 25px 60px #9a8d8120;
+    }
+
+    .letter-card::before {
+      content: "✿";
+      position: absolute;
+      top: 23px;
+      right: 28px;
+      color: #ebabc5;
+      font-size: 24px;
+    }
+
+    .letter-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      border-radius: 4px 0 0 4px;
+      background: linear-gradient(var(--accent), var(--blue));
+    }
+
+    .letter-number {
+      color: #d792b1;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .letter-card h3 {
+      margin: 18px 0 18px;
+      font: 500 26px var(--serif);
+    }
+
+    .letter-card p {
+      margin: 0;
+      color: #69758b;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .letter-sign {
+      margin-top: 23px;
+      color: #8490a2;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .letter-sign strong {
+      color: #d886a9;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .gift-section {
+      padding: 108px 0 118px;
+      overflow: hidden;
+      background: linear-gradient(130deg, #fcebf2, #f0f8fb 80%);
+    }
+
+    .gift-layout {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .gift-copy h2 {
+      margin: 15px 0;
+      font: 500 clamp(40px, 5vw, 58px)/1.08 var(--serif);
+      letter-spacing: -.045em;
+    }
+
+    .gift-copy h2 span {
+      color: #78b9d5;
+      font-style: italic;
+    }
+
+    .gift-copy p {
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .gift-message {
+      display: none;
+      max-width: 360px;
+      margin-top: 22px;
+      padding: 18px 20px;
+      border: 1px solid #fff;
+      border-radius: 16px;
+      background: #ffffffa6;
+      color: #69758b;
+      font-size: 13px;
+      line-height: 1.8;
+      animation: pop .35s ease both;
+    }
+
+    .gift-message.open {
+      display: block;
+    }
+
+    .gift-message strong {
+      color: #df86aa;
+      font-family: var(--serif);
+      font-size: 16px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .gift-message span {
+      display: block;
+    }
+
+    .gift-message-next {
+      min-height: 36px;
+      margin-top: 14px;
+      padding-inline: 15px;
+      font-size: 11px;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .gift-stage {
+      position: relative;
+      display: grid;
+      min-height: 330px;
+      place-items: center;
+    }
+
+    .gift-halo {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px #ffffff3d, 0 0 0 50px #ffffff27;
+    }
+
+    .gift-box {
+      position: relative;
+      z-index: 1;
+      width: 190px;
+      height: 155px;
+      margin-top: 56px;
+      border-radius: 7px 7px 18px 18px;
+      background: linear-gradient(135deg, #f0a8c4, #e68eaf);
+      box-shadow: 0 22px 30px #c4749742;
+      cursor: pointer;
+      transition: transform .3s;
+    }
+
+    .gift-box:hover {
+      transform: translateY(-6px) rotate(-2deg);
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 31px;
+      height: 100%;
+      background: #f9dbe8;
+      transform: translateX(-50%);
+    }
+
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      top: 42px;
+      left: -10px;
+      width: 210px;
+      height: 24px;
+      border: 1px solid #ffffff72;
+      border-radius: 6px;
+      background: #f4bfd3;
+    }
+
+    .gift-lid {
+      position: absolute;
+      z-index: 3;
+      top: -28px;
+      left: -14px;
+      width: 218px;
+      height: 48px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #f8bdd3, #e998b8);
+      box-shadow: 0 8px 12px #c4749733;
+      transform-origin: 12% 100%;
+      transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .gift-bow {
+      position: absolute;
+      z-index: 4;
+      top: -62px;
+      left: 50%;
+      width: 66px;
+      height: 43px;
+      transform: translateX(-50%);
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      width: 30px;
+      height: 25px;
+      border: 5px solid #e58db0;
+      border-radius: 50% 50% 6px 50%;
+    }
+
+    .gift-bow::before {
+      left: 1px;
+      transform: rotate(28deg);
+    }
+
+    .gift-bow::after {
+      right: 1px;
+      transform: scaleX(-1) rotate(28deg);
+    }
+
+    .gift-box.open .gift-lid {
+      transform: translate(-29px, -85px) rotate(-24deg);
+    }
+
+    .gift-box.open {
+      animation: gift-pop .55s .2s ease both;
+    }
+
+    @keyframes gift-pop {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-13px);
+      }
+    }
+
+    .gift-spark {
+      position: absolute;
+      color: #e59ab8;
+      font-size: 21px;
+      animation: twinkle 2s infinite ease-in-out;
+    }
+
+    .spark-a {
+      top: 43px;
+      left: 22%;
+    }
+
+    .spark-b {
+      top: 80px;
+      right: 17%;
+      animation-delay: .6s;
+    }
+
+    .spark-c {
+      bottom: 42px;
+      left: 28%;
+      animation-delay: 1s;
+    }
+
+    @keyframes twinkle {
+      50% {
+        opacity: .4;
+        transform: scale(.8) rotate(15deg);
+      }
+    }
+
+    .gift-hint {
+      position: absolute;
+      bottom: 4px;
+      color: #8d98a9;
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .booth {
+      padding: 108px 0 115px;
+      background: #f5f8fa;
+    }
+
+    .booth .section-heading {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .booth .eyebrow {
+      justify-content: center;
+    }
+
+    .booth .section-heading p {
+      margin-inline: auto;
+    }
+
+    .booth-card {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      min-height: 400px;
+      overflow: hidden;
+      border: 1px solid #e5ebed;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .booth-view {
+      position: relative;
+      display: grid;
+      min-height: 400px;
+      overflow: hidden;
+      place-items: center;
+      background: linear-gradient(145deg, #e9f5f9, #faeaf1);
+    }
+
+    .booth-view::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed #ffffffc9;
+      border-radius: 19px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .booth-label {
+      position: absolute;
+      z-index: 3;
+      top: 31px;
+      left: 32px;
+      padding: 8px 11px;
+      border: 1px solid #ffffffad;
+      border-radius: 99px;
+      background: #ffffffa8;
+      color: #78869a;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+
+    .booth-watermark {
+      position: absolute;
+      z-index: 3;
+      right: 28px;
+      bottom: 27px;
+      color: #fff;
+      font: italic 14px var(--serif);
+      text-shadow: 0 2px 6px #62768c55;
+    }
+
+    .booth-placeholder {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .booth-placeholder .mini-cat {
+      width: 135px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 12px 10px #7e9ca533);
+    }
+
+    .booth-placeholder span {
+      color: #99a2b1;
+      font: italic 14px var(--serif);
+    }
+
+    #cameraVideo,
+    #capturedPhoto {
+      display: none;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    #capturedPhoto {
+      transform: none;
+    }
+
+    .booth-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px;
+    }
+
+    .booth-controls .eyebrow {
+      color: #8d9aad;
+    }
+
+    .booth-controls h3 {
+      margin: 15px 0 11px;
+      font: 500 31px var(--serif);
+      letter-spacing: -.035em;
+    }
+
+    .booth-controls p {
+      max-width: 300px;
+      margin: 0;
+      color: #8591a2;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .booth-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .booth-buttons .button {
+      min-height: 43px;
+      padding-inline: 16px;
+      font-size: 11px;
+    }
+
+    .button.outline {
+      border: 1px solid #e2e8ec;
+      background: white;
+      color: #66748a;
+      box-shadow: none;
+    }
+
+    .button.outline:hover {
+      border-color: #e5a0bc;
+    }
+
+    .camera-status {
+      min-height: 16px;
+      margin-top: 14px !important;
+      color: #a0a9b5 !important;
+      font-size: 10px !important;
+    }
+
+    .footer {
+      position: relative;
+      overflow: hidden;
+      padding: 89px 0 34px;
+      text-align: center;
+      background: linear-gradient(145deg, #fbeaf1, #eaf5fa);
+    }
+
+    .footer::before,
+    .footer::after {
+      content: "✿";
+      position: absolute;
+      color: #ffffffaa;
+      font-size: 125px;
+    }
+
+    .footer::before {
+      left: 8%;
+      top: 34px;
+      transform: rotate(-20deg);
+    }
+
+    .footer::after {
+      right: 9%;
+      bottom: 14px;
+      transform: rotate(20deg);
+    }
+
+    .eyebrow::before,
+    .scroll-cue::before {
+      background: var(--accent-deep);
+    }
+
+    .section-heading h2 span,
+    .hero h1 em,
+    .letter-intro h2 span,
+    .gift-copy h2 span,
+    .footer h2 span {
+      color: var(--blue-deep);
+      font-style: normal;
+    }
+
+    .brand-mark,
+    .button.pink,
+    .cat-name button {
+      color: #fff;
+      background: var(--accent-deep);
+    }
+
+    .button.pink:hover {
+      background: #bd9024;
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 82% 43%, #dff3fa 0, #eaf7fa 24%, transparent 52%),
+        radial-gradient(ellipse at 11% 6%, #fff0c8 0, #fff8e6 32%, transparent 58%),
+        #fffdf8;
+    }
+
+    .hero::after {
+      background: #f5e8bd70;
+    }
+
+    .hero-art {
+      background: linear-gradient(145deg, #fff0c8 0%, #fff8e6 40%, #dff2f7 100%);
+    }
+
+    .hero-copy .eyebrow,
+    .floating-tag b,
+    .text-link span {
+      color: #bd9024;
+    }
+
+    .nav-links a:hover {
+      color: #bd9024;
+    }
+
+    .garden .section-heading h2 span {
+      color: var(--blue-deep);
+    }
+
+    .cat-name input:focus {
+      border-color: var(--blue-deep);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+
+    .garden-actions button:hover {
+      border-color: var(--blue-deep);
+    }
+
+    .letter-section {
+      background: #f8f8f3;
+    }
+
+    .letter-card {
+      border-color: #e8e9df;
+    }
+
+    .letter-card::before {
+      content: "✦";
+      color: #d3a534;
+    }
+
+    .letter-card::after {
+      background: linear-gradient(var(--blue), var(--accent));
+    }
+
+    .letter-number,
+    .letter-sign strong {
+      color: #bd9024;
+    }
+
+    .gift-section {
+      background: linear-gradient(130deg, #fff4d6, #edf8fb 80%);
+    }
+
+    .gift-message strong {
+      color: #bd9024;
+    }
+
+    .gift-box {
+      background: linear-gradient(135deg, #74bed6, #4da4c2);
+      box-shadow: 0 22px 30px #4d94aa42;
+    }
+
+    .gift-box::before {
+      background: #d8f0f5;
+    }
+
+    .gift-box::after {
+      background: #9bd5e6;
+    }
+
+    .gift-lid {
+      background: linear-gradient(135deg, #9bd5e6, #63b2cf);
+      box-shadow: 0 8px 12px #4d94aa33;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      border-color: #4da4c2;
+    }
+
+    .gift-spark {
+      color: #d3a534;
+    }
+
+    .booth-view {
+      background: linear-gradient(145deg, #e9f5f9, #fff2d6);
+    }
+
+    .button.outline:hover {
+      border-color: var(--blue-deep);
+    }
+
+    .button[hidden] {
+      display: none;
+    }
+
+    .footer {
+      background: linear-gradient(145deg, #fff2d6, #eaf5fa);
+    }
+
+    .footer::before,
+    .footer::after {
+      content: "✦";
+    }
+
+    .footer-icon {
+      color: #bd9024;
+    }
+
+    .serif,
+    .section-heading h2,
+    .hero h1,
+    .letter-intro h2,
+    .letter-card h3,
+    .gift-copy h2,
+    .gift-message strong,
+    .booth-placeholder span,
+    .booth-controls h3,
+    .footer h2 {
+      font-family: var(--sans);
+    }
+
+    .booth-placeholder span {
+      font-style: normal;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .footer-icon {
+      display: grid;
+      width: 45px;
+      height: 45px;
+      margin: 0 auto 19px;
+      place-items: center;
+      border: 1px solid white;
+      border-radius: 16px;
+      background: #ffffff9c;
+      color: #bd9024;
+      font-size: 21px;
+    }
+
+    .footer h2 {
+      margin: 0 0 15px;
+      font: 500 clamp(37px, 5vw, 53px)/1.12 var(--serif);
+      letter-spacing: -.045em;
+    }
+
+    .footer h2 span {
+      color: #73b5d3;
+      font-style: normal;
+    }
+
+    .footer p {
+      max-width: 480px;
+      margin: 0 auto;
+      color: #78869b;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .footer .button {
+      margin-top: 23px;
+    }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 68px;
+      padding-top: 19px;
+      border-top: 1px solid #ffffffa8;
+      color: #99a3b2;
+      font-size: 9px;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 19;
+      top: -20px;
+      width: 8px;
+      height: 12px;
+      pointer-events: none;
+      animation: fall 2.8s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        min-height: auto;
+        padding: 132px 0 88px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+
+      .hero-art {
+        min-height: 350px;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 8vw, 68px);
+      }
+
+      .tag-one {
+        left: -10px;
+      }
+
+      .tag-two {
+        right: -8px;
+      }
+
+      .letter-grid {
+        gap: 7%;
+      }
+
+      .letter-card {
+        padding: 39px 38px 35px;
+      }
+
+      .booth-controls {
+        padding: 35px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(100% - 34px, 460px);
+      }
+
+      .nav {
+        padding: 12px 0;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        row-gap: 10px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .music-player {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: center;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 10px 13px;
+      }
+
+      .hero {
+        padding: 111px 0 70px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .hero-copy {
+        padding: 0;
+      }
+
+      .hero h1 {
+        max-width: 450px;
+        margin-top: 17px;
+        font-size: clamp(53px, 15vw, 70px);
+      }
+
+      .hero-copy>p {
+        max-width: 360px;
+        font-size: 13px;
+      }
+
+      .hero-note {
+        margin-top: 27px;
+      }
+
+      .hero-art {
+        min-height: 300px;
+        width: 88%;
+        justify-self: center;
+      }
+
+      .hero-cat {
+        width: 65%;
+      }
+
+      .hero-art::before {
+        width: 64px;
+        height: 64px;
+        top: 31px;
+        right: 30px;
+      }
+
+      .tag-one {
+        top: 43px;
+        left: -20px;
+      }
+
+      .tag-two {
+        right: -21px;
+        bottom: 46px;
+      }
+
+      .scroll-cue {
+        bottom: 13px;
+      }
+
+      .garden,
+      .letter-section,
+      .gift-section,
+      .booth {
+        padding: 78px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 30px;
+      }
+
+      .section-heading h2 {
+        font-size: 43px;
+      }
+
+      .garden-board {
+        grid-template-columns: 1fr;
+      }
+
+      .garden-copy {
+        padding: 32px 26px 0;
+      }
+
+      .garden-copy h3 {
+        font-size: 29px;
+      }
+
+      .garden-scene {
+        min-height: 270px;
+      }
+
+      .garden-hill {
+        height: 100px;
+      }
+
+      .garden-cat-wrap {
+        bottom: 52px;
+        width: 174px;
+      }
+
+      .garden-sun {
+        top: 22px;
+        right: 45px;
+        width: 43px;
+        height: 43px;
+      }
+
+      .garden-cloud {
+        top: 54px;
+        left: 24px;
+        font-size: 34px;
+      }
+
+      .letter-grid,
+      .gift-layout {
+        grid-template-columns: 1fr;
+        gap: 31px;
+      }
+
+      .letter-intro p {
+        max-width: 400px;
+      }
+
+      .letter-card {
+        padding: 38px 30px 32px;
+      }
+
+      .letter-card p {
+        font-size: 12px;
+      }
+
+      .gift-stage {
+        min-height: 285px;
+      }
+
+      .gift-halo {
+        width: 220px;
+        height: 220px;
+      }
+
+      .gift-box {
+        transform: scale(.88);
+      }
+
+      .gift-box:hover {
+        transform: scale(.88) translateY(-6px) rotate(-2deg);
+      }
+
+      .gift-box.open {
+        animation: gift-pop-mobile .55s .2s ease both;
+      }
+
+      @keyframes gift-pop-mobile {
+
+        0%,
+        100% {
+          transform: scale(.88) translateY(0);
+        }
+
+        40% {
+          transform: scale(.88) translateY(-13px);
+        }
+      }
+
+      .booth-card {
+        grid-template-columns: 1fr;
+      }
+
+      .booth-view,
+      .booth-placeholder,
+      #cameraVideo,
+      #capturedPhoto {
+        min-height: 290px;
+      }
+
+      .booth-controls {
+        padding: 31px 25px 35px;
+      }
+
+      .booth-controls h3 {
+        font-size: 28px;
+      }
+
+      .footer {
+        padding: 72px 0 25px;
+      }
+
+      .footer-bottom {
+        margin-top: 48px;
+      }
+
+      .footer::before {
+        left: -20px;
+        font-size: 90px;
+      }
+
+      .footer::after {
+        right: -18px;
+        font-size: 90px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#" aria-label="Kembali ke atas"><span class="brand-mark">✦</span> Naeva's day</a>
+      <div class="nav-links">
+        <a href="#taman">Taman kecil</a>
+        <a href="#surat">Ucapan</a>
+        <a href="#photobooth">Photo booth</a>
+        <a class="nav-cta" href="#kejutan">Ada kejutan ✦</a>
+      </div>
+      <div class="music-player" role="group" aria-label="Pemutar musik">
+        <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar musik" aria-pressed="false">
+          <span id="musicToggleIcon" aria-hidden="true">▶</span>
+        </button>
+        <button class="music-step" id="previousSong" type="button" aria-label="Lagu sebelumnya">‹</button>
+        <div class="music-track" aria-live="polite" aria-atomic="true">
+          <span class="music-track-index" id="musicTrackIndex">01 / 03</span>
+          <span class="music-track-title" id="musicTrackTitle">Satu-satu</span>
+        </div>
+        <button class="music-step" id="nextSong" type="button" aria-label="Lagu selanjutnya">›</button>
+        <span class="music-status" id="musicStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <audio id="backgroundMusic" autoplay preload="auto" hidden></audio>
+  </nav>
+
+  <main>
+    <section class="hero" id="atas">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">ulang tahun, saatnya senang-senang</span>
+          <h1>Happy<br>Birthday,<br><em>nepaa!</em></h1>
+          <p>Hari ini mari rayakan ulang tahunmu. Semoga senyum selalu terpancar dari wajahmu, dan harimu selalu hangat
+            bak kucing kecil yang merasa nyaman</p>
+          <div class="hero-actions">
+            <a class="button pink" href="#kejutan">Buka kejutanmu <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#taman">Jelajahi dulu <span>↓</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi kucing kecil yang merayakan ulang tahun">
+          <div class="floating-tag tag-one"><b>✦</b> hepi bertdey</div>
+          <div class="floating-tag tag-two"><b>✦</b> nepa nakeisya</div>
+          <svg class="hero-cat" viewBox="0 0 340 350" role="img" aria-label="Kucing abu-abu memakai topi pesta">
+            <ellipse cx="176" cy="317" rx="101" ry="15" fill="#728da0" opacity=".14" />
+            <path d="M92 235c-42 2-59 32-48 59 8 20 34 23 50 9" fill="none" stroke="#8f8790" stroke-width="16"
+              stroke-linecap="round" />
+            <path
+              d="M96 208c-4-40 1-65 17-82 14-16 34-23 60-23 29 0 51 9 65 28 13 19 14 49 9 80l-7 69c-2 17-15 28-32 28h-80c-18 0-30-10-32-28z"
+              fill="#b9b6bd" />
+            <path d="M112 139c-21-26-19-63-4-89 25 6 46 27 52 50m64 37c21-26 20-62 6-88-26 6-47 26-54 50" fill="#b9b6bd"
+              stroke="#9e9aa4" stroke-width="7" stroke-linejoin="round" />
+            <path d="M120 129c-10-15-12-36-5-51 14 8 24 20 28 34m82 17c10-15 12-35 6-50-14 8-24 19-28 33"
+              fill="#f3c3cf" />
+            <ellipse cx="163" cy="181" rx="8" ry="10" fill="#384255" />
+            <ellipse cx="215" cy="181" rx="8" ry="10" fill="#384255" />
+            <path d="M184 193q7 8 14 0-1 13-7 13t-7-13" fill="#e58eaa" />
+            <path d="M191 206q-8 12-17 3m17-3q8 12 17 3" fill="none" stroke="#6b6470" stroke-width="2.6"
+              stroke-linecap="round" />
+            <ellipse cx="145" cy="199" rx="13" ry="7" fill="#e9a1b6" opacity=".65" />
+            <ellipse cx="235" cy="199" rx="13" ry="7" fill="#e9a1b6" opacity=".65" />
+            <path d="M134 192l-32-5m33 13-33 3m145-11 32-5m-33 13 33 3" fill="none" stroke="#8d8792" stroke-width="2"
+              stroke-linecap="round" />
+            <path d="M139 245q49 24 98 0v34q-49 23-98 0z" fill="#f3a5c3" />
+            <path d="M184 99l29-69 31 69z" fill="#83c8e2" stroke="#fff4f8" stroke-width="6" stroke-linejoin="round" />
+            <path d="M199 64l14-34 17 38z" fill="#f3a5c3" />
+            <circle cx="214" cy="22" r="10" fill="#f4c865" />
+            <circle cx="244" cy="83" r="6" fill="#fff" />
+            <path d="M266 105l4 9 10 1-8 6 2 10-8-6-8 5 3-9-7-7 10 1z" fill="#f0c568" />
+            <path d="M110 290q-16 21-4 31h30l8-21m114-10q16 21 5 31h-30l-9-21" fill="#aaa6af" />
+          </svg>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#taman">scroll perlahan, ada kejutan kecil di bawah</a>
+    </section>
+
+    <section class="garden" id="taman">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">selingan / taman kecil</span>
+          <h2>Dunia kecil yang<br><span>selalu cerah.</span></h2>
+          <p>Duduk sebentar, lihat awan lewat, dan sapa si kucing. Dia sudah menunggu kamu!</p>
+        </div>
+        <div class="garden-board">
+          <div class="garden-copy">
+            <span class="eyebrow">kenalan, yuk</span>
+            <h3>Ini <span id="catNameHeading">Mimi</span>, teman barumu.</h3>
+            <p>Sapa kucingnya, beri camilan, atau tiup lilin kecilnya. Dia senang sekali ada kamu di sini.</p>
+            <form class="cat-name" id="nameForm">
+              <input id="nameInput" type="text" maxlength="18" aria-label="Nama kucing"
+                placeholder="Kasih nama kucingnya...">
+              <button type="submit" aria-label="Simpan nama">↗</button>
+            </form>
+            <div class="garden-actions">
+              <button type="button" id="feedButton"><span>🐟</span> Beri camilan</button>
+              <button type="button" id="candleButton"><span>🕯️</span> Tiup lilin</button>
+            </div>
+            <div class="wish-panel" id="wishPanel" hidden>
+              <p>Sebelum tiup lilin, tulis dulu harapanmu, ya.</p>
+              <form class="cat-name wish-form" id="wishForm">
+                <input id="wishInput" type="text" maxlength="120" aria-label="Harapan ulang tahun"
+                  placeholder="Tulis harapanmu...">
+                <button type="submit">Tiup lilin</button>
+              </form>
+            </div>
+            <p class="wish-result" id="wishResult" aria-live="polite" hidden></p>
+            <p class="food-count" id="foodCount">0 camilan diberikan · 0 lilin ditiup</p>
+          </div>
+          <div class="garden-scene">
+            <span class="garden-sun" aria-hidden="true"></span><span class="garden-cloud" aria-hidden="true">☁</span>
+            <span class="flower flower-a">🌼</span><span class="flower flower-b">🌷</span><span
+              class="flower flower-c">🌼</span>
+            <div class="garden-hill"></div>
+            <div class="birthday-cake" id="birthdayCake" role="img" aria-label="Kue ulang tahun dengan lilin menyala"
+              hidden>
+              <span class="cake-plate"></span>
+              <span class="cake-body"></span>
+              <span class="cake-candle"><span class="cake-flame"></span></span>
+              <span class="cake-smoke" aria-hidden="true">〰</span>
+            </div>
+            <div class="garden-cat-wrap">
+              <svg class="garden-cat" id="gardenCat" viewBox="0 0 260 230" role="img"
+                aria-label="Kucing mungil yang duduk di taman">
+                <path d="M58 163c-34-1-42 28-27 43 12 11 31 4 35-8" fill="none" stroke="#9e98a2" stroke-width="13"
+                  stroke-linecap="round" />
+                <path d="M70 139c0-36 25-57 61-57s63 21 63 58v45c0 12-10 21-23 21H92c-13 0-22-9-22-21z"
+                  fill="#c5c1c8" />
+                <path d="M79 101c-15-19-15-45-4-63 19 6 34 22 38 41m64 22c15-19 15-44 5-62-20 5-35 21-39 40"
+                  fill="#c5c1c8" stroke="#a9a4ad" stroke-width="5" stroke-linejoin="round" />
+                <path d="M91 96c-8-12-9-26-4-36 10 6 18 14 21 25m60 11c8-12 9-26 4-36-10 6-18 14-21 25"
+                  fill="#f0c5d3" />
+                <ellipse cx="111" cy="122" rx="6" ry="8" fill="#41485b" />
+                <ellipse cx="150" cy="122" rx="6" ry="8" fill="#41485b" />
+                <path d="M126 132q5 6 10 0-1 9-5 9t-5-9" fill="#df8da9" />
+                <path d="M131 141q-6 8-12 2m12-2q6 8 12 2" fill="none" stroke="#756c78" stroke-width="2"
+                  stroke-linecap="round" />
+                <ellipse cx="97" cy="137" rx="10" ry="5" fill="#eeadc0" opacity=".7" />
+                <ellipse cx="165" cy="137" rx="10" ry="5" fill="#eeadc0" opacity=".7" />
+                <path d="M104 139l-22-4m22 10-22 2m84-8 22-4m-22 10 22 2" stroke="#97919c" stroke-width="1.7"
+                  stroke-linecap="round" />
+                <path d="M94 172q37 17 74 0v22q-37 18-74 0" fill="#8fcce1" />
+                <path d="M126 181l7 7 7-7-7 2z" fill="#f2c56a" />
+                <path d="M88 206q-10 11-2 17h27l6-14m35-3q10 11 2 17h-27l-6-14" fill="#b4afb9" />
+                <path d="M126 78l17-38 17 38z" fill="#eea5c0" stroke="white" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="143" cy="34" r="6" fill="#f3cd77" />
+              </svg>
+              <span class="garden-name" id="gardenName">Mimi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="surat">
+      <div class="wrap letter-grid">
+        <div class="letter-intro">
+          <span class="eyebrow">01 / untukmu</span>
+          <h2>Ucapan<br><span>ulang tahun.</span></h2>
+
+        </div>
+        <article class="letter-card">
+          <span class="letter-number">surat kecil dari akuu</span>
+          <h3>Selamat ulang tahun, nepaaaa!</h3>
+          <p>Wish u all the best yaaww. Panjang umurnyaa, diberi kesehatan selaluu, jugaa
+            dimudahkan dalam segala urusannyaaa. Semoga kamu selalu punya ruang buat tertawa, buat mengungkapkan dan
+            mengekspresikan perasaanmu. Dann ga kalah penting, semogaaa kamu selalu dikelilingi dan dipertemukan oleh
+            orang-orang baik yaah yangg bisa menghargaimu, mengerti kamu, pokonyaa orang baikk dechh bagi kamu. Sekali lagi, wish u all thee besttt : ) </p>
+            <p>maaf gabisa ngasih apapun secara langsung : ( . hanya bisa ngucapin seperti ini : (</p>
+          <div class="letter-sign">Dengan hangat,<br><strong>Alzhafran </strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gift-section" id="kejutan">
+      <div class="wrap gift-layout">
+        <div class="gift-copy">
+          <span class="eyebrow">02 / kejutan</span>
+          <h2>Ada sesuatu<br><span>di dalam kotak ini.</span></h2>
+          <p>Kucing kecil ini menyimpan satu pesan rahasia untukmu. Coba buka kotaknya, ya!</p>
+          <div class="gift-message" id="giftMessage">
+            <strong id="giftTitle">Selamat ulang tahun!</strong>
+            <span id="giftText">Semoga tahun ini penuh cerita seru, tawa yang lepas, dan banyak alasan untuk merasa
+              bahagia.</span>
+            <button class="button outline gift-message-next" id="giftMessageNext" type="button">Ganti pesan <span
+                aria-hidden="true">↻</span></button>
+          </div>
+        </div>
+        <div class="gift-stage">
+          <span class="gift-halo"></span><span class="gift-spark spark-a">✦</span><span
+            class="gift-spark spark-b">✧</span><span class="gift-spark spark-c">✦</span>
+          <button class="gift-box" id="giftBox" type="button" aria-label="Buka kotak hadiah" aria-expanded="false">
+            <span class="gift-lid"></span><span class="gift-bow"></span>
+          </button>
+          <span class="gift-hint" id="giftHint">KLIK KOTAKNYA UNTUK MEMBUKA</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="booth" id="photobooth">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">03 / photo booth</span>
+          <h2>Senyum bareng<br><span>si kucing.</span></h2>
+          <p>Ambil swafoto, lalu simpan kenangan kecil dari hari ulang tahun ini.</p>
+        </div>
+        <div class="booth-card">
+          <div class="booth-view">
+            <span class="booth-label">✦ HAPPY BIRTHDAY! ✦</span>
+            <div class="booth-placeholder" id="cameraPlaceholder">
+              <svg class="mini-cat" viewBox="0 0 220 210" role="img" aria-label="Kucing kecil siap berfoto">
+                <ellipse cx="110" cy="184" rx="64" ry="9" fill="#70899a" opacity=".15" />
+                <path d="M59 137c-19 0-27 16-17 26 7 7 18 3 20-5" fill="none" stroke="#aaa5af" stroke-width="10"
+                  stroke-linecap="round" />
+                <path d="M62 120c0-32 19-50 49-50s51 18 51 50v43c0 10-8 17-18 17H81c-11 0-19-7-19-17z" fill="#c6c2ca" />
+                <path d="M70 86c-11-14-10-34-3-47 15 4 25 16 28 30m50 17c11-14 10-33 3-46-14 4-25 16-28 30"
+                  fill="#c6c2ca" stroke="#aaa5af" stroke-width="4" stroke-linejoin="round" />
+                <path d="M79 82c-6-8-7-19-3-26 8 4 13 10 15 18m42 8c6-8 7-19 3-26-8 4-13 10-15 18" fill="#efc4d2" />
+                <ellipse cx="96" cy="105" rx="5" ry="7" fill="#41485b" />
+                <ellipse cx="128" cy="105" rx="5" ry="7" fill="#41485b" />
+                <path d="M107 114q4 5 8 0-1 7-4 7t-4-7" fill="#df8da9" />
+                <path d="M111 121q-5 7-10 2m10-2q5 7 10 2" fill="none" stroke="#77707b" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path d="M82 142q29 14 58 0v18q-29 15-58 0" fill="#e99fbd" />
+                <path d="M89 71l18-36 18 36z" fill="#80c4df" stroke="white" stroke-width="4" />
+                <circle cx="107" cy="31" r="6" fill="#f0c66e" />
+              </svg>
+              <span>Wishing you a day full of happiness</span>
+            </div>
+            <video id="cameraVideo" autoplay playsinline aria-label="Pratinjau kamera"></video>
+            <img id="capturedPhoto" alt="Foto kenangan ulang tahun">
+            <span class="booth-watermark">birthday crew</span>
+          </div>
+          <div class="booth-controls">
+            <span class="eyebrow">kenangan kecilmu</span>
+            <h3>Foto, yuk!</h3>
+            <p>Kamera hanya aktif setelah kamu menekan tombol. Setelah foto diambil, kamu bisa menyimpannya ke
+              perangkatmu.</p>
+            <div class="booth-buttons">
+              <button class="button pink" id="cameraButton" type="button">Buka kamera <span>↗</span></button>
+              <button class="button outline" id="captureButton" type="button" hidden>Ambil foto</button>
+              <a class="button outline" id="downloadButton" href="#" download="foto-ulang-tahun.jpg" hidden>Simpan
+                foto</a>
+              <button class="button outline" id="retakeButton" type="button" hidden>Ulangi</button>
+            </div>
+            <p class="camera-status" id="cameraStatus" aria-live="polite">Kamera belum aktif. Tekan “Buka kamera” untuk
+              mulai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <span class="footer-icon">✦</span>
+          <h2>Terima kasih<br><span>untuk semuanya.</span></h2>
+          <p>Terima kasih untuk setiap tawa, cerita, kenangan, dan hari-harinyaa . Semoga ulang tahun ini jadi hari yang berarti buat kamu, semoga kamu bisa selalu menjadi lebih baik lagi. Semangatt teruss nepaaa!!</p>
+          <a class="button pink" href="#atas">Rayakan lagi <span>↑</span></a>
+        </div>
+        <div class="footer-bottom"><span>dibuat khusus untukmu : )</span><span></span></div>
+      </div>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var food = 0;
+      var candles = 0;
+      var toastTimer;
+      var catAnimationTimer;
+      var giftMessageIndex = 0;
+      var stream;
+      var toast = document.getElementById("toast");
+      var gardenScene = document.querySelector(".garden-scene");
+      var gardenCat = document.getElementById("gardenCat");
+      var candleButton = document.getElementById("candleButton");
+      var wishPanel = document.getElementById("wishPanel");
+      var wishForm = document.getElementById("wishForm");
+      var wishInput = document.getElementById("wishInput");
+      var wishResult = document.getElementById("wishResult");
+      var birthdayCake = document.getElementById("birthdayCake");
+      var cameraVideo = document.getElementById("cameraVideo");
+      var capturedPhoto = document.getElementById("capturedPhoto");
+      var cameraPlaceholder = document.getElementById("cameraPlaceholder");
+      var cameraStatus = document.getElementById("cameraStatus");
+      var cameraButton = document.getElementById("cameraButton");
+      var captureButton = document.getElementById("captureButton");
+      var downloadButton = document.getElementById("downloadButton");
+      var retakeButton = document.getElementById("retakeButton");
+      var backgroundMusic = document.getElementById("backgroundMusic");
+      var musicToggle = document.getElementById("musicToggle");
+      var musicToggleIcon = document.getElementById("musicToggleIcon");
+      var previousSong = document.getElementById("previousSong");
+      var nextSong = document.getElementById("nextSong");
+      var musicTrackIndex = document.getElementById("musicTrackIndex");
+      var musicTrackTitle = document.getElementById("musicTrackTitle");
+      var musicStatus = document.getElementById("musicStatus");
+      var songs = [
+        {
+          title: "Satu-satu",
+          src: "song/Idgitaf%20-%20Satu-Satu%20(Official%20Music%20Video)%20-%20Idgitaf.mp3"
+        },
+        {
+          title: "Monokrom",
+          src: "song/vidssave.com%20TULUS%20-%20Monokrom%20(Official%20Music%20Video%20Lyric)%2048KBPS.mp3"
+        },
+        {
+          title: "Bersama Sampai Selamanya",
+          src: "song/vidssave.com%20Nadhif%20Basalamah%20-%20Bergema%20Sampai%20Selamanya%20(Official%20Video%20Lyric)%2048KBPS.mp3"
+        }
+      ];
+      var currentSongIndex = 0;
+      var userPausedMusic = false;
+      var giftMessages = [
+        {
+          title: "Selamat ulang tahun!",
+          text: "Semoga kamu bahagia selalu, bisa  tertawa  lepas, dan banyak alasan untuk merasa bahagia. Semangat always yaaaww"
+        },
+        {
+          title: "Hari ini milikmu ✨",
+          text: "Nikmati setiap momen kecil, kamu pantas mendapatkan hal-hal baik . Semoga kebaikan menyertaimu selalu nepaaa"
+        },
+        {
+          title: "Terus jadi versi terbaikmu",
+          text: "Semoga langkahmu selalu dimudahkan kemanapun arahnya, harapan-harapnmu dapat terwujud, dan selalu diberikan yang terbaik."
+        },
+        {
+          title: "Senang bisa mengenalmu",
+          text: "Terima kasih banyak atas semua kenangannya, cerita, tawa, dan kebaikanmu. glad to meet you in my life"
+        }
+      ];
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+
+      function updateMusicButton() {
+        var isPlaying = !backgroundMusic.paused;
+        musicToggleIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+        musicToggle.setAttribute("aria-label", isPlaying ? "Jeda musik" : "Putar musik");
+        musicToggle.setAttribute("aria-pressed", String(isPlaying));
+      }
+
+      function playMusic() {
+        backgroundMusic.play().then(function () {
+          musicStatus.textContent = "";
+          updateMusicButton();
+        }).catch(function (error) {
+          musicStatus.textContent = error.name === "NotAllowedError"
+            ? "Autoplay diblokir browser. Tekan tombol putar untuk memulai musik."
+            : "Lagu tidak dapat diputar. Coba pilih lagu lagi.";
+          updateMusicButton();
+        });
+      }
+
+      function changeSong(index, shouldPlay) {
+        var wasPlaying = shouldPlay === true || !backgroundMusic.paused;
+        currentSongIndex = (index + songs.length) % songs.length;
+        musicTrackIndex.textContent =
+          String(currentSongIndex + 1).padStart(2, "0") + " / " + String(songs.length).padStart(2, "0");
+        musicTrackTitle.textContent = songs[currentSongIndex].title;
+        backgroundMusic.src = songs[currentSongIndex].src;
+        backgroundMusic.load();
+        musicStatus.textContent = "";
+        if (wasPlaying) {
+          playMusic();
+        }
+      }
+
+      musicToggle.addEventListener("click", function () {
+        if (backgroundMusic.paused) {
+          userPausedMusic = false;
+          playMusic();
+        } else {
+          userPausedMusic = true;
+          backgroundMusic.pause();
+          updateMusicButton();
+        }
+      });
+
+      document.addEventListener("click", function () {
+        if (backgroundMusic.paused && !userPausedMusic) {
+          playMusic();
+        }
+      }, { once: true });
+
+      previousSong.addEventListener("click", function () {
+        changeSong(currentSongIndex - 1);
+      });
+
+      nextSong.addEventListener("click", function () {
+        changeSong(currentSongIndex + 1);
+      });
+
+      backgroundMusic.addEventListener("error", function () {
+        musicStatus.textContent = "File lagu tidak dapat dimuat.";
+        updateMusicButton();
+      });
+
+      backgroundMusic.addEventListener("ended", function () {
+        changeSong(currentSongIndex + 1, true);
+      });
+
+      backgroundMusic.src = songs[currentSongIndex].src;
+      updateMusicButton();
+      playMusic();
+
+      function updateGardenCount() {
+        document.getElementById("foodCount").textContent =
+          food + " camilan diberikan · " + candles + " lilin ditiup";
+      }
+
+      function animateCat(action, duration) {
+        window.clearTimeout(catAnimationTimer);
+        gardenCat.classList.remove("eating", "blowing");
+        void gardenCat.offsetWidth;
+        gardenCat.classList.add(action);
+        catAnimationTimer = window.setTimeout(function () {
+          gardenCat.classList.remove(action);
+        }, duration);
+      }
+
+      document.getElementById("nameForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var input = document.getElementById("nameInput");
+        var name = input.value.trim();
+        if (!name) {
+          input.focus();
+          showToast("Tulis nama kecil untuk si kucing dulu, ya!");
+          return;
+        }
+        document.getElementById("catNameHeading").textContent = name;
+        document.getElementById("gardenName").textContent = name;
+        input.value = "";
+        showToast("Kenalan yuk, " + name + "!");
+      });
+
+      document.getElementById("feedButton").addEventListener("click", function () {
+        food += 1;
+        updateGardenCount();
+        var treat = document.createElement("span");
+        treat.className = "feeding-treat";
+        treat.setAttribute("aria-hidden", "true");
+        treat.textContent = "🐟";
+        gardenScene.appendChild(treat);
+        animateCat("eating", 950);
+        window.setTimeout(function () { treat.remove(); }, 950);
+        showToast("Nyam nyam! Si kucing senang sekali 🐾");
+      });
+
+      candleButton.addEventListener("click", function () {
+        if (!wishPanel.hidden) {
+          wishInput.focus();
+          return;
+        }
+        wishPanel.hidden = false;
+        birthdayCake.hidden = false;
+        birthdayCake.classList.remove("blown");
+        birthdayCake.setAttribute("aria-label", "Kue ulang tahun dengan lilin menyala");
+        wishResult.hidden = true;
+        wishInput.value = "";
+        wishInput.focus();
+      });
+
+      wishForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var wish = wishInput.value.trim();
+        if (!wish) {
+          wishInput.focus();
+          showToast("Tulis harapanmu dulu, ya!");
+          return;
+        }
+        candles += 1;
+        updateGardenCount();
+        wishPanel.hidden = true;
+        birthdayCake.classList.add("blown");
+        birthdayCake.setAttribute("aria-label", "Kue ulang tahun dengan lilin yang sudah ditiup");
+        wishResult.textContent = "Harapanmu: " + wish;
+        wishResult.hidden = false;
+        candleButton.innerHTML = "<span>🕯️</span> Tulis harapan lagi";
+        animateCat("blowing", 750);
+        var puff = document.createElement("span");
+        puff.className = "blow-puff";
+        puff.setAttribute("aria-hidden", "true");
+        puff.textContent = "💨";
+        gardenScene.appendChild(puff);
+        window.setTimeout(function () { puff.remove(); }, 800);
+        showToast("Fuuuh! Semoga harapanmu terkabul ✨");
+      });
+
+      gardenCat.addEventListener("click", function () {
+        showToast("Purr... senang kamu datang!");
+      });
+
+      function showGiftMessage(index) {
+        document.getElementById("giftTitle").textContent = giftMessages[index].title;
+        document.getElementById("giftText").textContent = giftMessages[index].text;
+      }
+
+      function showNextGiftMessage() {
+        giftMessageIndex = (giftMessageIndex + 1) % giftMessages.length;
+        showGiftMessage(giftMessageIndex);
+      }
+
+      function stopGiftMessages() {
+        giftMessageIndex = 0;
+        showGiftMessage(giftMessageIndex);
+      }
+
+      showGiftMessage(giftMessageIndex);
+      document.getElementById("giftMessageNext").addEventListener("click", showNextGiftMessage);
+
+      document.getElementById("giftBox").addEventListener("click", function () {
+        var isOpen = this.classList.toggle("open");
+        this.setAttribute("aria-expanded", String(isOpen));
+        document.getElementById("giftMessage").classList.toggle("open", isOpen);
+        document.getElementById("giftHint").textContent = isOpen ? "SELAMAT ULANG TAHUN!" : "KLIK KOTAKNYA UNTUK MEMBUKA";
+        if (isOpen) {
+          makeConfetti();
+        } else {
+          stopGiftMessages();
+        }
+      });
+
+      function makeConfetti() {
+        var colors = ["#f1a5c2", "#a9d8ed", "#f4ce79", "#c5b5e3", "#9acdbb"];
+        for (var i = 0; i < 36; i += 1) {
+          var piece = document.createElement("span");
+          piece.className = "confetti";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDelay = Math.random() * .8 + "s";
+          piece.style.transform = "rotate(" + Math.random() * 180 + "deg)";
+          document.body.appendChild(piece);
+          window.setTimeout(function (node) { node.remove(); }, 3500, piece);
+        }
+      }
+
+      function stopCamera() {
+        if (stream) {
+          stream.getTracks().forEach(function (track) { track.stop(); });
+          stream = null;
+        }
+        cameraVideo.srcObject = null;
+      }
+
+      function resetPhotoBooth() {
+        capturedPhoto.removeAttribute("src");
+        capturedPhoto.style.display = "none";
+        downloadButton.removeAttribute("href");
+        downloadButton.hidden = true;
+        cameraPlaceholder.style.display = "flex";
+        cameraVideo.style.display = "none";
+        captureButton.hidden = true;
+        retakeButton.hidden = true;
+        cameraButton.hidden = false;
+        stopCamera();
+        cameraStatus.textContent = "Kamera belum aktif. Tekan “Buka kamera” untuk mulai.";
+      }
+
+      cameraButton.addEventListener("click", async function () {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          cameraStatus.textContent = "Browser ini belum mendukung kamera.";
+          return;
+        }
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+          cameraVideo.srcObject = stream;
+          cameraPlaceholder.style.display = "none";
+          capturedPhoto.style.display = "none";
+          cameraVideo.style.display = "block";
+          cameraButton.hidden = true;
+          captureButton.hidden = false;
+          downloadButton.hidden = true;
+          retakeButton.hidden = true;
+          cameraStatus.textContent = "Kamera aktif. Senyum dulu, lalu ambil foto!";
+        } catch (error) {
+          if (error.name === "NotAllowedError" || error.name === "PermissionDeniedError") {
+            cameraStatus.textContent = "Izin kamera belum diberikan. Izinkan akses kamera di pengaturan situs.";
+          } else if (error.name === "NotFoundError" || error.name === "DevicesNotFoundError") {
+            cameraStatus.textContent = "Kamera tidak ditemukan.";
+          } else {
+            cameraStatus.textContent = "Kamera tidak bisa dibuka. Coba muat ulang halaman.";
+          }
+        }
+      });
+
+      captureButton.addEventListener("click", function () {
+        if (!cameraVideo.videoWidth || !cameraVideo.videoHeight) {
+          cameraStatus.textContent = "Kamera sedang disiapkan. Coba lagi sebentar, ya.";
+          return;
+        }
+        var canvas = document.createElement("canvas");
+        canvas.width = cameraVideo.videoWidth;
+        canvas.height = cameraVideo.videoHeight;
+        var context = canvas.getContext("2d");
+        context.translate(canvas.width, 0);
+        context.scale(-1, 1);
+        context.drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
+        capturedPhoto.src = canvas.toDataURL("image/jpeg", .9);
+        downloadButton.href = capturedPhoto.src;
+        downloadButton.hidden = false;
+        capturedPhoto.style.display = "block";
+        cameraVideo.style.display = "none";
+        stopCamera();
+        captureButton.hidden = true;
+        retakeButton.hidden = false;
+        cameraStatus.textContent = "Foto siap disimpan ke perangkatmu.";
+      });
+
+      retakeButton.addEventListener("click", resetPhotoBooth);
+    }());
+  </script>
+</body>
+
+</html>
